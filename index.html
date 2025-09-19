@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Inscrição - Projeto de 90 Dias</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --success: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7ff;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        header h1 {
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            opacity: 0.9;
+        }
+        
+        .form-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .form-section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .form-section h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .form-section h2 i {
+            margin-right: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .required::after {
+            content: " *";
+            color: var(--accent);
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .checkbox-group {
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .checkbox-group input {
+            margin-right: 12px;
+            width: 20px;
+            height: 20px;
+        }
+        
+        .checkbox-group label {
+            margin-bottom: 0;
+            font-weight: normal;
+        }
+        
+        .rating-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .rating-option {
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .rating-option:hover {
+            border-color: var(--primary);
+        }
+        
+        .rating-option.selected {
+            border-color: var(--primary);
+            background-color: rgba(67, 97, 238, 0.1);
+            font-weight: 600;
+        }
+        
+        .rating-option input {
+            display: none;
+        }
+        
+        button {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.4);
+        }
+        
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .loading i {
+            font-size: 2rem;
+            color: var(--primary);
+            animation: spin 1s linear infinite;
+        }
+        
+        .success-message {
+            text-align: center;
+            padding: 40px 20px;
+            display: none;
+        }
+        
+        .success-message i {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .success-message h2 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .success-message p {
+            margin-bottom: 25px;
+            color: #666;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .form-container {
+                padding: 25px;
+            }
+            
+            header {
+                padding: 20px;
+            }
+            
+            .rating-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-rocket"></i> Formulário de Inscrição</h1>
+            <p>Projeto Gratuito de 90 Dias - Preencha com atenção para participar da seleção</p>
+        </header>
+        
+        <div class="form-container">
+            <!-- Formulário integrado com Formcarry -->
+            <form id="applicationForm" action="https://formcarry.com/s/u3QV_7RUXVd" method="POST">
+                <!-- Campo para proteção contra spam -->
+                <input type="hidden" name="_gotcha">
+                
+                <!-- Dados Pessoais -->
+                <div class="form-section">
+                    <h2><i class="fas fa-user"></i> Dados Pessoais</h2>
+                    
+                    <div class="form-group">
+                        <label for="fullName" class="required">Nome Completo</label>
+                        <input type="text" id="fullName" name="fullName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" class="required">E-mail</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone" class="required">Telefone/WhatsApp</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="age" class="required">Idade</label>
+                        <input type="number" id="age" name="age" min="16" max="100" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="city" class="required">Cidade/Estado</label>
+                        <input type="text" id="city" name="city" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="instagram">Perfil do Instagram (opcional)</label>
+                        <input type="text" id="instagram" name="instagram" placeholder="@seuusuario">
+                    </div>
+                </div>
+                
+                <!-- Perfil e Experiência -->
+                <div class="form-section">
+                    <h2><i class="fas fa-running"></i> Perfil e Experiência</h2>
+                    
+                    <div class="form-group">
+                        <label class="required">Há quanto tempo você treina regularmente?</label>
+                        <div class="rating-container">
+                            <div class="rating-option">
+                                <input type="radio" id="exp_never" name="experience" value="Nunca treinei" required>
+                                <label for="exp_never">Nunca treinei</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" id="exp_beginner" name="experience" value="Menos de 6 meses">
+                                <label for="exp_beginner">Menos de 6 meses</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" id="exp_intermediate" name="experience" value="6 meses a 1 ano">
+                                <label for="exp_intermediate">6 meses a 1 ano</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" id="exp_advanced" name="experience" value="1 a 3 anos">
+                                <label for="exp_advanced">1 a 3 anos</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" id="exp_expert" name="experience" value="Mais de 3 anos">
+                                <label for="exp_expert">Mais de 3 anos</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="required">Você já teve acompanhamento profissional?</label>
+                        <div class="rating-container">
+                            <div class="rating-option">
+                                <input type="radio" id="coach_yes" name="professional_help" value="Sim" required>
+                                <label for="coach_yes">Sim</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" id="coach_no" name="professional_help" value="Não">
+                                <label for="coach_no">Não</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="previous_experience">Se já teve acompanhamento, descreva brevemente sua experiência:</label>
+                        <textarea id="previous_experience" name="previous_experience"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="injuries">Possui alguma limitação física, lesão ou condição de saúde que devemos conhecer?</label>
+                        <textarea id="injuries" name="injuries" placeholder="Se sim, descreva detalhadamente"></textarea>
+                    </div>
+
+                    <!-- NOVA PERGUNTA ADICIONADA AQUI -->
+                    <div class="form-group">
+                        <label class="required">Você tem pretensão de competir no fisiculturismo? Se sim, em quanto tempo pretende alcançar esse objetivo?</label>
+                        <div class="rating-container">
+                            <div class="rating-option">
+                                <input type="radio" id="compete_no" name="competition_goal" value="Não pretendo" required>
+                                <label for="compete_no">Não pretendo</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" id="compete_6m" name="competition_goal" value="6 meses">
+                                <label for="compete_6m">6 meses</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" id="compete_1y" name="competition_goal" value="1 ano">
+                                <label for="compete_1y">1 ano</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" id="compete_2y" name="competition_goal" value="2 anos">
+                                <label for="compete_2y">2 anos</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" id="compete_3y" name="competition_goal" value="3 anos">
+                                <label for="compete_3y">3 anos</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" id="compete_4y" name="competition_goal" value="4 anos ou mais">
+                                <label for="compete_4y">4 anos ou mais</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Objetivos e Expectativas -->
+                <div class="form-section">
+                    <h2><i class="fas fa-bullseye"></i> Objetivos e Expectativas</h2>
+                    
+                    <div class="form-group">
+                        <label for="main_goal" class="required">Qual é seu principal objetivo com este projeto?</label>
+                        <textarea id="main_goal" name="main_goal" required placeholder="Seja específico sobre o que deseja alcançar"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="why_participate" class="required">Por que você quer participar deste projeto específico?</label>
+                        <textarea id="why_participate" name="why_participate" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="expectations" class="required">Quais são suas expectativas para estes 90 dias?</label>
+                        <textarea id="expectations" name="expectations" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="required">Como você reagiria se não atingisse todos seus objetivos em 90 dias?</label>
+                        <textarea id="reaction" name="reaction" required></textarea>
+                    </div>
+                </div>
+                
+                <!-- Comprometimento e Disponibilidade -->
+                <div class="form-section">
+                    <h2><i class="fas fa-calendar-check"></i> Comprometimento e Disponibilidade</h2>
+                    
+                    <div class="form-group">
+                        <label class="required">Quantos dias por semana você pode dedicar ao projeto?</label>
+                        <div class="rating-container">
+                            <div class="rating-option">
+                                <input type="radio" id="days_1" name="days_week" value="1-2 dias" required>
+                                <label for="days_1">1-2 dias</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" id="days_2" name="days_week" value="3-4 dias">
+                                <label for="days_2">3-4 dias</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" id="days_3" name="days_week" value="5-6 dias">
+                                <label for="days_3">5-6 dias</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" id="days_4" name="days_week" value="7 dias">
+                                <label for="days_4">7 dias</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="best_time" class="required">Em qual período do dia você tem mais disponibilidade?</label>
+                        <select id="best_time" name="best_time" required>
+                            <option value="">Selecione...</option>
+                            <option value="Manhã (6h-12h)">Manhã (6h-12h)</option>
+                            <option value="Tarde (12h-18h)">Tarde (12h-18h)</option>
+                            <option value="Noite (18h-24h)">Noite (18h-24h)</option>
+                            <option value="Variável">Variável (depende do dia)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="challenges" class="required">Quais desafios ou obstáculos você prevê que podem atrapalhar sua consistência?</label>
+                        <textarea id="challenges" name="challenges" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="strategy" class="required">Qual estratégia você usaria para superar esses obstáculos?</label>
+                        <textarea id="strategy" name="strategy" required></textarea>
+                    </div>
+                </div>
+                
+                <!-- Mentalidade e Comportamento -->
+                <div class="form-section">
+                    <h2><i class="fas fa-brain"></i> Mentalidade e Comportamento</h2>
+                    
+                    <div class="form-group">
+                        <label class="required">Como você lida com a frustração quando algo não sai como planejado?</label>
+                        <textarea id="frustration" name="frustration" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="motivation" class="required">O que normalmente te motiva a continuar quando pensa em desistir?</label>
+                        <textarea id="motivation" name="motivation" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="required">Você se considera uma pessoa disciplinada?</label>
+                        <div class="rating-container">
+                            <div class="rating-option">
+                                <input type="radio" id="disciplined_1" name="disciplined" value="Muito disciplinado" required>
+                                <label for="disciplined_1">Muito disciplinado(a)</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" id="disciplined_2" name="disciplined" value="Razoavelmente disciplinado">
+                                <label for="disciplined_2">Razoavelmente disciplinado(a)</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" id="disciplined_3" name="disciplined" value="Pouco disciplinado">
+                                <label for="disciplined_3">Pouco disciplinado(a)</label>
+                            </div>
+                            <div class="rating-option">
+                                <input type="radio" id="disciplined_4" name="disciplined" value="Indisciplinado">
+                                <label for="disciplined_4">Indisciplinado(a)</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="example_discipline" class="required">Dê um exemplo de quando você foi disciplinado para alcançar um objetivo:</label>
+                        <textarea id="example_discipline" name="example_discipline" required></textarea>
+                    </div>
+                </div>
+                
+                <!-- Compromisso Final -->
+                <div class="form-section">
+                    <h2><i class="fas fa-handshake"></i> Compromisso Final</h2>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="commitment" name="commitment" required>
+                        <label for="commitment" class="required">Estou ciente de que este projeto exige comprometimento por 90 dias e me comprometo a dar o meu melhor</label>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="updates" name="updates">
+                        <label for="updates">Estou disposto(a) a enviar atualizações regulares sobre meu progresso</label>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="community" name="community">
+                        <label for="community">Estou disposto(a) a participar ativamente da comunidade do projeto</label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="final_message">Deixe uma mensagem final ou algo importante que queira compartilhar:</label>
+                        <textarea id="final_message" name="final_message"></textarea>
+                    </div>
+                </div>
+                
+                <button type="submit" id="submit-btn">Enviar Inscrição</button>
+            </form>
+            
+            <div class="loading" id="loading">
+                <i class="fas fa-spinner"></i>
+                <p>Enviando sua inscrição...</p>
+            </div>
+            
+            <div class="success-message" id="success-message">
+                <i class="fas fa-check-circle"></i>
+                <h2>Inscrição Enviada!</h2>
+                <p>Obrigado por se inscrever no Projeto de 90 Dias. Entraremos em contato em breve pelo WhatsApp ou e-mail.</p>
+            </div>
+            
+            <div class="form-footer">
+                <p>Entraremos em contato por e-mail em até 7 dias após o encerramento das inscrições.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('applicationForm');
+            const loading = document.getElementById('loading');
+            const successMessage = document.getElementById('success-message');
+            
+            // Configuração dos botões de opção
+            document.querySelectorAll('.rating-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const input = this.querySelector('input');
+                    input.checked = true;
+                    
+                    // Remover seleção de outros botões no mesmo grupo
+                    const groupName = input.getAttribute('name');
+                    document.querySelectorAll(`.rating-option input[name="${groupName}"]`).forEach(inp => {
+                        inp.parentElement.classList.remove('selected');
+                    });
+                    
+                    // Selecionar este botão
+                    this.classList.add('selected');
+                });
+            });
+            
+            // Envio do formulário
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (validateForm()) {
+                    // Mostrar loading e esconder formulário
+                    form.style.display = 'none';
+                    loading.style.display = 'block';
+                    
+                    // Criar um iframe invisível para enviar o formulário
+                    const iframe = document.createElement('iframe');
+                    iframe.name = 'formcarry-iframe';
+                    iframe.style.display = 'none';
+                    document.body.appendChild(iframe);
+                    
+                    // Alterar o target do formulário para o iframe
+                    form.target = 'formcarry-iframe';
+                    
+                    // Adicionar evento para quando o iframe carregar
+                    iframe.addEventListener('load', function() {
+                        // Esconder loading e mostrar mensagem de sucesso
+                        loading.style.display = 'none';
+                        successMessage.style.display = 'block';
+                        
+                        // Limpar formulário após envio bem-sucedido
+                        form.reset();
+                        
+                        // Remover seleção visual dos botões de opção
+                        document.querySelectorAll('.rating-option').forEach(option => {
+                            option.classList.remove('selected');
+                        });
+                    });
+                    
+                    // Enviar o formulário
+                    form.submit();
+                } else {
+                    alert('Por favor, preencha todos os campos obrigatórios.');
+                }
+            });
+            
+            function validateForm() {
+                const requiredFields = form.querySelectorAll('[required]');
+                let valid = true;
+                
+                requiredFields.forEach(field => {
+                    if (!field.value.trim()) {
+                        valid = false;
+                        field.style.borderColor = 'var(--accent)';
+                    } else {
+                        field.style.borderColor = '';
+                    }
+                    
+                    // Validação especial para grupos de rádio
+                    if (field.type === 'radio') {
+                        const groupName = field.getAttribute('name');
+                        const isChecked = form.querySelector(`input[name="${groupName}"]:checked`);
+                        if (!isChecked) {
+                            valid = false;
+                            document.querySelectorAll(`.rating-option input[name="${groupName}"]`).forEach(inp => {
+                                inp.parentElement.style.borderColor = 'var(--accent)';
+                            });
+                        } else {
+                            document.querySelectorAll(`.rating-option input[name="${groupName}"]`).forEach(inp => {
+                                inp.parentElement.style.borderColor = '';
+                            });
+                        }
+                    }
+                });
+                
+                return valid;
+            }
+        });
+    </script>
+</body>
+</html>
